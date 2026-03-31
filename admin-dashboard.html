@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stackly Medical Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI;}
+
+/* BODY */
+body{
+display:flex;
+background:#0f2027;
+color:white;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+/* SIDEBAR */
+.sidebar{
+width:240px;
+background:#132c33;
+padding:20px;
+position:fixed;
+height:100%;
+left:0;
+transition:.3s;
+z-index:1000;
+}
+
+.sidebar h2{color:#16a085;margin-bottom:20px;}
+
+.sidebar a{
+display:block;
+color:#ccc;
+padding:10px;
+margin:8px 0;
+border-radius:6px;
+cursor:pointer;
+}
+
+.sidebar a:hover{
+background:#16a085;
+color:white;
+}
+
+/* MOBILE SIDEBAR */
+.close-btn{
+display:none;
+font-size:20px;
+margin-bottom:10px;
+cursor:pointer;
+}
+
+/* MAIN */
+.main{
+margin-left:240px;
+width:100%;
+max-width:100%;
+overflow:hidden;
+}
+
+/* TOPBAR */
+.topbar{
+background:#132c33;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.hamburger{
+display:none;
+font-size:22px;
+cursor:pointer;
+}
+
+.email{color:#16a085;}
+
+.exit{
+background:#ff6b3d;
+border:none;
+padding:8px 14px;
+border-radius:6px;
+color:white;
+cursor:pointer;
+}
+
+/* CARDS */
+.cards{
+padding:20px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+}
+
+.card{
+background:#1f3a40;
+padding:20px;
+border-radius:10px;
+}
+
+/* CHARTS */
+.charts{
+padding:20px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+}
+
+.chart-box{
+background:#1f3a40;
+padding:15px;
+border-radius:10px;
+width:100%;
+overflow:hidden;
+}
+
+canvas{
+max-width:100% !important;
+}
+
+/* TABLE */
+.table-section{
+padding:20px;
+overflow-x:auto;
+}
+
+table{
+width:100%;
+background:#1f3a40;
+}
+
+th,td{
+padding:10px;
+border-bottom:1px solid #2c5364;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+
+.sidebar{left:-240px;}
+.sidebar.active{left:0;}
+
+.main{margin-left:0;}
+
+.hamburger{display:block;}
+.close-btn{display:block;}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+
+<div class="close-btn" onclick="closeSidebar()">✖</div>
+
+<h2>Stackly Health</h2>
+
+<a onclick="loadDashboard()">Dashboard</a>
+<a onclick="loadMonitoring()">Monitoring</a>
+<a onclick="loadRecords()">Records</a>
+<a onclick="loadPatients()">Patients</a>
+<a onclick="loadAnalytics()">Analytics</a>
+
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<div class="topbar">
+
+<div style="display:flex;gap:10px;align-items:center;">
+<div class="hamburger" onclick="openSidebar()">☰</div>
+<h3 id="pageTitle">Dashboard</h3>
+</div>
+
+<div>
+<span class="email" id="userEmail"></span>
+<button class="exit" onclick="location.href='index.html'">Exit</button>
+</div>
+
+</div>
+
+<div id="content"></div>
+
+</div>
+
+<script>
+
+/* EMAIL */
+document.getElementById("userEmail").innerText =
+localStorage.getItem("loggedEmail")
+
+/* SIDEBAR */
+function openSidebar(){
+document.getElementById("sidebar").classList.add("active")
+}
+function closeSidebar(){
+document.getElementById("sidebar").classList.remove("active")
+}
+
+/* DASHBOARD */
+function loadDashboard(){
+
+document.getElementById("pageTitle").innerText="Dashboard"
+
+document.getElementById("content").innerHTML=`
+
+<div class="cards">
+<div class="card">Patients: 245</div>
+<div class="card">Doctors: 40</div>
+<div class="card">Appointments: 1200</div>
+<div class="card">Emergency: 32</div>
+</div>
+
+<div class="charts">
+<div class="chart-box"><canvas id="c1"></canvas></div>
+<div class="chart-box"><canvas id="c2"></canvas></div>
+</div>
+`
+
+new Chart(c1,{
+type:"bar",
+data:{labels:["Mon","Tue","Wed"],
+datasets:[{label:"Patients",data:[50,80,120],backgroundColor:"#16a085"}]}
+})
+
+new Chart(c2,{
+type:"line",
+data:{labels:["1AM","5AM","9AM"],
+datasets:[{label:"Visits",data:[200,400,300],borderColor:"#1abc9c"}]}
+})
+
+}
+
+/* MONITORING */
+function loadMonitoring(){
+
+document.getElementById("pageTitle").innerText="Monitoring"
+
+document.getElementById("content").innerHTML=`
+
+<div class="cards">
+<div class="card">Stable: 180</div>
+<div class="card">Critical: 20</div>
+</div>
+
+<div class="charts">
+<div class="chart-box"><canvas id="c3"></canvas></div>
+</div>
+`
+
+new Chart(c3,{
+type:"doughnut",
+data:{labels:["Stable","Critical"],
+datasets:[{data:[80,20],backgroundColor:["#16a085","#ff6b3d"]}]}
+})
+
+}
+
+/* RECORDS */
+function loadRecords(){
+
+document.getElementById("pageTitle").innerText="Records"
+
+document.getElementById("content").innerHTML=`
+
+<div class="table-section">
+<table>
+<tr><th>Name</th><th>Status</th></tr>
+<tr><td>John</td><td>Recovered</td></tr>
+<tr><td>Ravi</td><td>Under Treatment</td></tr>
+</table>
+</div>
+
+<div class="charts">
+<div class="chart-box"><canvas id="c4"></canvas></div>
+</div>
+`
+
+new Chart(c4,{
+type:"bar",
+data:{labels:["Recovered","Critical"],
+datasets:[{label:"Patients",data:[120,40],backgroundColor:"#16a085"}]}
+})
+
+}
+
+/* PATIENTS */
+function loadPatients(){
+
+document.getElementById("pageTitle").innerText="Patients"
+
+document.getElementById("content").innerHTML=`
+
+<div class="cards">
+<div class="card">Recovered: 120</div>
+<div class="card">Critical: 25</div>
+</div>
+
+<div class="charts">
+<div class="chart-box"><canvas id="c5"></canvas></div>
+</div>
+`
+
+new Chart(c5,{
+type:"pie",
+data:{labels:["Recovered","Treatment"],
+datasets:[{data:[80,20],backgroundColor:["#16a085","#ff6b3d"]}]}
+})
+
+}
+
+/* ANALYTICS */
+function loadAnalytics(){
+
+document.getElementById("pageTitle").innerText="Analytics"
+
+document.getElementById("content").innerHTML=`
+
+<div class="charts">
+<div class="chart-box"><canvas id="c6"></canvas></div>
+</div>
+`
+
+new Chart(c6,{
+type:"doughnut",
+data:{labels:["Healthy","Risk"],
+datasets:[{data:[70,30],backgroundColor:["#16a085","#e74c3c"]}]}
+})
+
+}
+
+/* DEFAULT */
+loadDashboard()
+
+</script>
+
+</body>
+</html>

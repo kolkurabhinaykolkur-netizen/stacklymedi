@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stackly Health</title>
+
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+<a href="index.html" class="logo">
+    <img src="images/logo2.webp" alt="Stackly Logo">
+</a>
+
+    <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+ <button class="login-btn" onclick="window.location.href='login.html'">
+    Login
+</button>
+
+    <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="menu">
+    <div class="menu-top">
+        <span>Main Menu</span>
+        <div class="close-btn" id="closeBtn">✕</div>
+    </div>
+
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact</a>
+
+      <button class="login-btn" onclick="window.location.href='login.html'">
+    Login
+</button>
+</div>
+
+
+<section class="about-hero">
+  <div class="about-overlay">
+    <h1>Services</h1>
+    <p>Stackly › Services</p>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="stackly-about-wrap">
+
+  <!-- LEFT CONTENT -->
+  <div class="stackly-about-left">
+
+    <span class="stackly-tag">Who We Are</span>
+
+    <h2>
+      We have helped <span class="highlight">1500+</span><br>
+      <span class="highlight">families</span> nationwide in health
+    </h2>
+
+    <p class="stackly-desc">
+      Discover the heart behind our healthcare platform. At Stackly, we are a 
+      compassionate team dedicated to guiding you toward better health and well-being.
+    </p>
+
+    <!-- CARDS -->
+    <div class="stackly-cards">
+
+      <div class="stackly-card">
+        <div class="icon">📅</div>
+        <h4>Request Appointment</h4>
+        <p>Get in person or virtual care you need.</p>
+        <a href="404.html">Appointment Now →</a>
+      </div>
+
+      <div class="stackly-card">
+        <div class="icon">📍</div>
+        <h4>Locations & Directions</h4>
+        <p>Find any of our 300+ locations easily.</p>
+        <a href="404.html">Get Directions →</a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- RIGHT IMAGE -->
+  <div class="stackly-about-right">
+    <img src="images/ou.webp" alt="Healthcare">
+  </div>
+
+</section>
+
+
+
+<section class="stackly-services">
+
+  <!-- LEFT -->
+  <div class="stackly-left">
+    <div class="stackly-item active" data-id="1">Dentistry</div>
+    <div class="stackly-item" data-id="2">Dermatology</div>
+    <div class="stackly-item" data-id="3">Psychiatry</div>
+    <div class="stackly-item" data-id="4">Ophthalmology</div>
+    <div class="stackly-item" data-id="5">Orthopedics</div>
+    <div class="stackly-item" data-id="6">Pediatrics</div>
+  </div>
+
+  <!-- RIGHT (ONLY ONE BOX) -->
+  <div class="stackly-right">
+    <div class="stackly-box">
+
+      <img id="service-image" src="images/s1 (1).webp">
+
+      <div class="stackly-text">
+        <h3 id="service-title">Dental Department</h3>
+        <p id="service-desc">
+          High-quality dental care with modern equipment and expert doctors.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+
+
+
+
+<script>
+
+    
+    
+const items = document.querySelectorAll(".stackly-item");
+
+const image = document.getElementById("service-image");
+const title = document.getElementById("service-title");
+const desc = document.getElementById("service-desc");
+
+/* DATA */
+const data = {
+  1: {
+    img: "images/s1 (1).webp",
+    title: "Dental Department",
+    desc: "High-quality dental care with modern equipment and expert doctors."
+  },
+  2: {
+    img: "images/s1 (2).webp",
+    title: "Dermatology",
+    desc: "Professional skin care treatments and cosmetic solutions."
+  },
+  3: {
+    img: "images/s1 (3).webp",
+    title: "Psychiatry",
+    desc: "Complete mental health support and emotional care."
+  },
+  4: {
+    img: "images/s1 (4).webp",
+    title: "Ophthalmology",
+    desc: "Advanced eye care and vision treatment solutions."
+  },
+  5: {
+    img: "images/s1 (5).webp",
+    title: "Orthopedics",
+    desc: "Bone and joint care with modern medical support."
+  },
+  6: {
+    img: "images/s1 (6).webp",
+    title: "Pediatrics",
+    desc: "Comprehensive healthcare for children and infants."
+  }
+};
+
+/* HOVER CHANGE */
+items.forEach(item => {
+  item.addEventListener("mouseenter", () => {
+
+    items.forEach(i => i.classList.remove("active"));
+    item.classList.add("active");
+
+    const id = item.getAttribute("data-id");
+
+    image.src = data[id].img;
+    title.textContent = data[id].title;
+    desc.textContent = data[id].desc;
+  });
+});
+</script>
+
+
+
+<section class="stackly-steps">
+
+  <!-- TITLE -->
+  <div class="stackly-header">
+    <span>How It Works</span>
+    <h2>Take the first step<br>toward your best life</h2>
+  </div>
+
+  <!-- CARDS -->
+  <div class="stackly-cards">
+
+    <!-- CARD 1 -->
+    <div class="stackly-step-card">
+      <div class="step-tag">STEP 01</div>
+      <h3>Download the app and connect your devices</h3>
+      <hr>
+      <p>Access and sync your health devices for real-time updates.</p>
+      <img src="images/b1 (1).webp" alt="">
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="stackly-step-card">
+      <div class="step-tag">STEP 02</div>
+      <h3>Set your health goals and start monitoring</h3>
+      <hr>
+      <p>Define your wellness targets for a personalized journey.</p>
+      <img src="images/b1 (2).webp" alt="">
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="stackly-step-card">
+      <div class="step-tag">STEP 03</div>
+      <h3>Track progress and improve your lifestyle</h3>
+      <hr>
+      <p>Monitor insights and adjust habits based on your data.</p>
+      <img src="images/b1 (3).webp" alt="">
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<section class="sx-services-wrap">
+
+  <div class="sx-services-header">
+    <div>
+      <span class="sx-tag">Our Quality Service</span>
+      <h2>We provide a wide range<br>of medical services</h2>
+    </div>
+
+    <p class="sx-desc">
+      We treat you like family, providing compassionate and comprehensive 
+      healthcare services tailored to your individual needs.
+    </p>
+  </div>
+
+  <div class="sx-cards-container">
+
+    <div class="sx-card">
+      <div class="sx-circle">
+        <img src="images/K (4).webp">
+        <div class="sx-icon">🦷</div>
+      </div>
+      <h3>Cosmetic Dentistry</h3>
+      <p>Enhance your smile with whitening, veneers and more.</p>
+    </div>
+
+    <div class="sx-card">
+      <div class="sx-circle">
+        <img src="images/K (5).webp">
+        <div class="sx-icon">😁</div>
+      </div>
+      <h3>Orthodontics</h3>
+      <p>Straighten your teeth with braces or aligners.</p>
+    </div>
+
+    <div class="sx-card">
+      <div class="sx-circle">
+        <img src="images/K (6).webp">
+        <div class="sx-icon">🚑</div>
+      </div>
+      <h3>Emergency Care</h3>
+      <p>Quick support for urgent dental and medical issues.</p>
+    </div>
+
+    <div class="sx-card">
+      <div class="sx-circle">
+        <img src="images/K (7).webp">
+        <div class="sx-icon">⚕️</div>
+      </div>
+      <h3>Specialized Treatments</h3>
+      <p>Advanced procedures tailored to complex needs.</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+
+
+
+
+
+
+
+
+<section class="zxOpt-wrapper">
+
+  <h2 class="zxOpt-title">Complete eye care and optometry</h2>
+
+  <div class="zxOpt-container">
+
+    <!-- LEFT -->
+    <div class="zxOpt-card">
+      <h4 class="zxOpt-left-title">Comprehensive eye exams</h4>
+      <p class="zxOpt-left-desc">
+        Our comprehensive eye exams go beyond just a prescription.
+      </p>
+    </div>
+
+    <!-- IMAGE -->
+    <div class="zxOpt-image-box">
+      <img class="zxOpt-image" src="images/O1 (1).webp">
+    </div>
+
+    <!-- RIGHT -->
+    <div class="zxOpt-card">
+      <h4 class="zxOpt-right-title">Prescription glasses</h4>
+      <p class="zxOpt-right-desc">
+        Advanced technology to assess your eyes and detect issues.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- DOTS -->
+  <div class="zxOpt-dots">
+    <span class="zxOpt-dot active" data-index="0"></span>
+    <span class="zxOpt-dot" data-index="1"></span>
+    <span class="zxOpt-dot" data-index="2"></span>
+    <span class="zxOpt-dot" data-index="3"></span>
+  </div>
+
+</section>
+
+
+
+<script>
+
+    (function () {
+
+  const section = document.querySelector(".zxOpt-wrapper");
+  if (!section) return; // safety
+
+  const dots = section.querySelectorAll(".zxOpt-dot");
+
+  const image = section.querySelector(".zxOpt-image");
+  const leftTitle = section.querySelector(".zxOpt-left-title");
+  const leftDesc = section.querySelector(".zxOpt-left-desc");
+  const rightTitle = section.querySelector(".zxOpt-right-title");
+  const rightDesc = section.querySelector(".zxOpt-right-desc");
+
+  const data = [
+    {
+      img: "images/O1 (1).webp",
+      leftTitle: "Comprehensive eye exams",
+      leftDesc: "Our comprehensive eye exams go beyond just a prescription.",
+      rightTitle: "Prescription glasses",
+      rightDesc: "Advanced technology to assess your eyes."
+    },
+    {
+      img: "images/O1 (2).webp",
+      leftTitle: "Prescription glasses",
+      leftDesc: "We help you choose the best lenses.",
+      rightTitle: "Pediatric eye care",
+      rightDesc: "Special care for children's vision."
+    },
+    {
+      img: "images/O1 (3).webp",
+      leftTitle: "Pediatric eye care",
+      leftDesc: "Eye care for children with advanced screening.",
+      rightTitle: "Vision therapy",
+      rightDesc: "Improve visual skills with therapy."
+    },
+    {
+      img: "images/I.webp",
+      leftTitle: "Vision therapy",
+      leftDesc: "Personalized therapy for better vision.",
+      rightTitle: "Advanced diagnostics",
+      rightDesc: "Latest tools for accurate eye testing."
+    }
+  ];
+
+  dots.forEach(dot => {
+    dot.addEventListener("click", () => {
+
+      dots.forEach(d => d.classList.remove("active"));
+      dot.classList.add("active");
+
+      const index = dot.dataset.index;
+
+      image.src = data[index].img;
+      leftTitle.textContent = data[index].leftTitle;
+      leftDesc.textContent = data[index].leftDesc;
+      rightTitle.textContent = data[index].rightTitle;
+      rightDesc.textContent = data[index].rightDesc;
+
+    });
+  });
+
+})();
+</script>
+<section class="footer-section">
+
+    <div class="footer-container">
+
+        <!-- LEFT -->
+        <div class="footer-col">
+           <h2 class="logo">
+    <a href="index.html">
+        <img src="images/logo2.webp" alt="Stackly Logo">
+    </a>
+</h2>
+            <p>
+                Your trusted partner in comprehensive healthcare. Discover quality health to meet your needs.
+            </p>
+
+            <a href="404.html" class="join-btn">→ Join Us Now</a>
+        </div>
+
+        <!-- ADDRESS -->
+        <div class="footer-col">
+            <h4>Office Address</h4>
+            <p>5609 E Sprague Ave, Spokane Valley, WA 99212, USA</p>
+            <p>+1890 123 456</p>
+            <p>+1890 123 678</p>
+            <p>support@example.com</p>
+        </div>
+
+        <!-- LINKS -->
+        <div class="footer-col">
+            <h4>Useful Links</h4>
+            <p>Doctors</p>
+            <p>Health Checkups</p>
+            <p>News & Updates</p>
+            <p>Insurance</p>
+        </div>
+<!-- SOCIAL -->
+<div class="footer-col">
+    <h4>Follow Us</h4>
+
+    <a href="404.html" class="social-link">
+        <svg viewBox="0 0 24 24">
+            <path d="M22 12a10 10 0 10-11.5 9.9v-7h-3v-3h3V9.5c0-3 1.8-4.6 4.5-4.6 1.3 0 2.6.2 2.6.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.5l-.6 3H14v7A10 10 0 0022 12"/>
+        </svg>
+        Facebook
+    </a>
+
+    <a href="404.html" class="social-link">
+        <svg viewBox="0 0 24 24">
+            <path d="M7 2C4 2 2 4 2 7v10c0 3 2 5 5 5h10c3 0 5-2 5-5V7c0-3-2-5-5-5H7zm5 5a5 5 0 110 10 5 5 0 010-10zm6.5-1.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/>
+        </svg>
+        Instagram
+    </a>
+
+    <a href="404.html" class="social-link">
+        <svg viewBox="0 0 24 24">
+            <path d="M22 5.9c-.7.3-1.5.5-2.3.6.8-.5 1.4-1.3 1.7-2.3-.8.5-1.6.8-2.5 1-1.5-1.6-4-1.6-5.5-.1-1 1-1.4 2.5-1 3.9-3.3-.2-6.3-1.8-8.3-4.3-1.1 1.8-.5 4.1 1.2 5.2-.6 0-1.2-.2-1.7-.5 0 2 1.4 3.8 3.4 4.2-.6.2-1.2.2-1.8.1.5 1.6 2 2.8 3.8 2.8-1.5 1.2-3.3 1.8-5.2 1.8H2c1.9 1.2 4.2 1.9 6.6 1.9 8 0 12.4-6.6 12.4-12.4v-.6c.9-.6 1.6-1.3 2-2.1z"/>
+        </svg>
+        Twitter
+    </a>
+
+    <a href="404.html" class="social-link">
+        <svg viewBox="0 0 24 24">
+            <path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4zM8.5 8h3.6v2.2h.1c.5-.9 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6V24h-4v-7.5c0-1.8 0-4-2.5-4s-2.9 2-2.9 3.8V24h-4z"/>
+        </svg>
+        LinkedIn
+    </a>
+
+</div>
+
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div class="newsletter">
+
+        <div class="newsletter-left">
+            <h2>Join our newsletter to never miss out on health updates.</h2>
+        </div>
+
+        <div class="newsletter-right">
+            <input type="text" id="emailInput" placeholder="Enter your email...">
+            <button onclick="validateEmail()" class="sub-btn">Subscribe</button>
+            <p id="emailError"></p>
+        </div>
+
+    </div>
+
+
+
+
+    <div class="footer-bottom">
+
+    <div class="footer-left">
+        <p>Copyright © 2025 <b>Stackly</b>. All rights reserved</p>
+    </div>
+
+    <div class="footer-right">
+        <a href="#">Privacy & Cookie Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#" class="top-btn">Back to the top ↑</a>
+    </div>
+
+</div>
+
+</section>
+
+<script>
+
+    
+const counters = document.querySelectorAll(".counter");
+
+const speed = 200; // smaller = faster
+
+counters.forEach(counter => {
+  const updateCount = () => {
+    const target = +counter.getAttribute("data-target");
+    const count = +counter.innerText;
+
+    const increment = target / speed;
+
+    if (count < target) {
+      counter.innerText = Math.ceil(count + increment);
+      setTimeout(updateCount, 20);
+    } else {
+      counter.innerText = target;
+    }
+  };
+
+  updateCount();
+});
+
+</script>
+
+
+
+
+
+<script src="main.js"></script>
+
+</body>
+</html>

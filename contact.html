@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stackly Health</title>
+
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<header class="header">
+<a href="index.html" class="logo">
+    <img src="images/logo2.webp" alt="Stackly Logo">
+</a>
+
+    <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <button class="login-btn">Login</button>
+
+    <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="menu">
+    <div class="menu-top">
+        <span>Main Menu</span>
+        <div class="close-btn" id="closeBtn">✕</div>
+    </div>
+
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact</a>
+
+<button class="login-btn" onclick="window.location.href='login.html'">
+    Login
+</button>
+</div>
+
+
+<section class="about-hero">
+  <div class="about-overlay">
+    <h1>Contact Us</h1>
+    <p>Stackly › Contact Us</p>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="stx-contact-section">
+  <div class="stx-contact-container">
+
+    <!-- LEFT CONTENT -->
+    <div class="stx-contact-left">
+      <span class="stx-tag">Get In Touch</span>
+      <h2>Immediate medical<br>assistance hotline</h2>
+    </div>
+
+    <!-- RIGHT TEXT -->
+    <div class="stx-contact-right">
+      <p>
+        Whether you're experiencing a medical emergency or seeking urgent medical advice,
+        our dedicated team of healthcare professionals is here to assist you.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- INFO BOXES -->
+  <div class="stx-contact-boxes">
+
+    <!-- BOX 1 -->
+    <div class="stx-box">
+      <div class="stx-icon">📧</div>
+      <div>
+        <h4>Contact Us</h4>
+        <p>Call us: <span class="stx-highlight">+91 98765 43210</span></p>
+        <p>Email: support@stackly.com</p>
+      </div>
+    </div>
+
+    <!-- BOX 2 -->
+    <div class="stx-box">
+      <div class="stx-icon">⏰</div>
+      <div>
+        <h4>Opening Hours</h4>
+        <p>Mon - Sat: 7:00 am - 8:00 pm</p>
+        <p>Sunday: 8:00 am - 6:00 pm</p>
+      </div>
+    </div>
+
+    <!-- BOX 3 -->
+    <div class="stx-box">
+      <div class="stx-icon">📍</div>
+      <div>
+        <h4>Contact Us</h4>
+        <p>Stackly Healthcare</p>
+        <p>Bangalore, India</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+<section class="zxFormX-section">
+  <div class="zxFormX-wrapper">
+
+    <!-- LEFT -->
+    <div class="zxFormX-left">
+      <span class="zxFormX-tag">Contact Us</span>
+      <h2>Get in touch</h2>
+
+      <p>
+        Whether you have questions or need assistance, our team is here to help.
+      </p>
+
+      <form id="zxFormX-form">
+
+        <div class="zxFormX-row">
+          <input type="text" id="zxName" placeholder="Your name *">
+          <input type="text" id="zxEmail" placeholder="Email Address *">
+        </div>
+
+        <input type="text" id="zxPhone" placeholder="Phone Number *">
+        <input type="text" id="zxSubject" placeholder="Subject">
+        <textarea id="zxMessage" placeholder="Your Message *"></textarea>
+
+        <button type="submit">Send A Message →</button>
+
+        <p class="zxFormX-error" id="zxError"></p>
+      </form>
+    </div>
+
+    <!-- RIGHT IMAGE -->
+    <div class="zxFormX-right">
+      <img src="images/boy.webp" alt="">
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function () {
+
+  const form = document.getElementById("zxFormX-form");
+  const error = document.getElementById("zxError");
+
+  const name = document.getElementById("zxName");
+  const email = document.getElementById("zxEmail");
+  const phone = document.getElementById("zxPhone");
+  const message = document.getElementById("zxMessage");
+
+  /* ONLY LETTERS */
+  name.addEventListener("input", function () {
+    this.value = this.value.replace(/[^a-zA-Z ]/g, "");
+  });
+
+  /* ONLY NUMBERS + MAX 10 */
+  phone.addEventListener("input", function () {
+    this.value = this.value.replace(/\D/g, "").slice(0, 10);
+  });
+
+  /* EMAIL VALIDATION */
+  function validEmail(val) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    error.textContent = "";
+
+    if (name.value.trim() === "") {
+      error.textContent = "pls fill the form ";
+      return;
+    }
+
+    if (!validEmail(email.value)) {
+      error.textContent = "Enter valid email (@ required)";
+      return;
+    }
+
+    if (phone.value.length !== 10) {
+      error.textContent = "Phone must be 10 digits";
+      return;
+    }
+
+    if (message.value.trim() === "") {
+      error.textContent = "Enter your message";
+      return;
+    }
+
+    /* SUCCESS REDIRECT */
+    window.location.href = "404.html";
+  });
+
+})();
+</script>
+
+
+
+<section class="zxMapX-section">
+  <div class="zxMapX-container">
+    <iframe 
+      src="https://www.google.com/maps?q=Madhapur,Hyderabad&output=embed"
+      allowfullscreen=""
+      loading="lazy">
+    </iframe>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="zxFaqX-section">
+  <div class="zxFaqX-container">
+
+    <!-- TOP -->
+    <div class="zxFaqX-header">
+      <div>
+        <span class="zxFaqX-tag">Get In Touch</span>
+        <h2>Have any questions?</h2>
+      </div>
+      <p>
+        Simply submit your questions, and we’ll do our best to address them
+        promptly and thoroughly.
+      </p>
+    </div>
+
+    <!-- FAQ GRID -->
+    <div class="zxFaqX-grid">
+
+      <!-- LEFT COLUMN -->
+      <div class="zxFaqX-col">
+
+        <div class="zxFaqX-item active">
+          <div class="zxFaqX-question">
+            What services does Stackly Clinic offer?
+            <span>⌃</span>
+          </div>
+          <div class="zxFaqX-answer">
+            We provide dental care, cosmetic treatments, orthodontics,
+            emergency care, and more.
+          </div>
+        </div>
+
+        <div class="zxFaqX-item">
+          <div class="zxFaqX-question">
+            Are cosmetic treatments natural looking?
+            <span>⌄</span>
+          </div>
+          <div class="zxFaqX-answer">
+            Yes, we focus on natural results using modern techniques.
+          </div>
+        </div>
+
+        <div class="zxFaqX-item">
+          <div class="zxFaqX-question">
+            How often should I visit the dentist?
+            <span>⌄</span>
+          </div>
+          <div class="zxFaqX-answer">
+            Every 6 months is recommended for checkups.
+          </div>
+        </div>
+
+        <div class="zxFaqX-item">
+          <div class="zxFaqX-question">
+            What should I do in a dental emergency?
+            <span>⌄</span>
+          </div>
+          <div class="zxFaqX-answer">
+            Contact us immediately for urgent care support.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="zxFaqX-col">
+
+        <div class="zxFaqX-item">
+          <div class="zxFaqX-question">
+            How do you guarantee quality?
+            <span>⌄</span>
+          </div>
+          <div class="zxFaqX-answer">
+            We follow strict medical standards and expert care.
+          </div>
+        </div>
+
+        <div class="zxFaqX-item">
+          <div class="zxFaqX-question">
+            What is your customer geography?
+            <span>⌄</span>
+          </div>
+          <div class="zxFaqX-answer">
+            We serve patients across India and globally.
+          </div>
+        </div>
+
+        <div class="zxFaqX-item">
+          <div class="zxFaqX-question">
+            What industries do you serve?
+            <span>⌄</span>
+          </div>
+          <div class="zxFaqX-answer">
+            Healthcare, dental, wellness, and medical services.
+          </div>
+        </div>
+
+        <div class="zxFaqX-item">
+          <div class="zxFaqX-question">
+            How is the selection process organized?
+            <span>⌄</span>
+          </div>
+          <div class="zxFaqX-answer">
+            We follow a structured consultation and treatment plan.
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+
+
+<script>
+(function () {
+  const items = document.querySelectorAll(".zxFaqX-item");
+
+  items.forEach(item => {
+    item.addEventListener("click", () => {
+
+      items.forEach(i => {
+        if (i !== item) i.classList.remove("active");
+      });
+
+      item.classList.toggle("active");
+    });
+  });
+})();
+</script>
+
+<section class="footer-section">
+
+    <div class="footer-container">
+
+        <!-- LEFT -->
+        <div class="footer-col">
+          <h2 class="logo">
+    <a href="index.html">
+        <img src="images/logo2.webp" alt="Stackly Logo">
+    
+    </a>
+</h2>
+            <p>
+                Your trusted partner in comprehensive healthcare. Discover quality health to meet your needs.
+            </p>
+
+            <a href="#" class="join-btn">→ Join Us Now</a>
+        </div>
+
+        <!-- ADDRESS -->
+        <div class="footer-col">
+            <h4>Office Address</h4>
+            <p>5609 E Sprague Ave, Spokane Valley, WA 99212, USA</p>
+            <p>+1890 123 456</p>
+            <p>+1890 123 678</p>
+            <p>support@example.com</p>
+        </div>
+
+        <!-- LINKS -->
+        <div class="footer-col">
+            <h4>Useful Links</h4>
+            <p>Doctors</p>
+            <p>Health Checkups</p>
+            <p>News & Updates</p>
+            <p>Insurance</p>
+        </div>
+
+<div class="footer-col">
+    <h4>Follow Us</h4>
+
+    <a href="404.html" class="social-link">
+        <svg viewBox="0 0 24 24">
+            <path d="M22 12a10 10 0 10-11.5 9.9v-7h-3v-3h3V9.5c0-3 1.8-4.6 4.5-4.6 1.3 0 2.6.2 2.6.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.5l-.6 3H14v7A10 10 0 0022 12"/>
+        </svg>
+        Facebook
+    </a>
+
+    <a href="404.html" class="social-link">
+        <svg viewBox="0 0 24 24">
+            <path d="M7 2C4 2 2 4 2 7v10c0 3 2 5 5 5h10c3 0 5-2 5-5V7c0-3-2-5-5-5H7zm5 5a5 5 0 110 10 5 5 0 010-10zm6.5-1.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/>
+        </svg>
+        Instagram
+    </a>
+
+    <a href="404.html" class="social-link">
+        <svg viewBox="0 0 24 24">
+            <path d="M22 5.9c-.7.3-1.5.5-2.3.6.8-.5 1.4-1.3 1.7-2.3-.8.5-1.6.8-2.5 1-1.5-1.6-4-1.6-5.5-.1-1 1-1.4 2.5-1 3.9-3.3-.2-6.3-1.8-8.3-4.3-1.1 1.8-.5 4.1 1.2 5.2-.6 0-1.2-.2-1.7-.5 0 2 1.4 3.8 3.4 4.2-.6.2-1.2.2-1.8.1.5 1.6 2 2.8 3.8 2.8-1.5 1.2-3.3 1.8-5.2 1.8H2c1.9 1.2 4.2 1.9 6.6 1.9 8 0 12.4-6.6 12.4-12.4v-.6c.9-.6 1.6-1.3 2-2.1z"/>
+        </svg>
+        Twitter
+    </a>
+
+    <a href="404.html" class="social-link">
+        <svg viewBox="0 0 24 24">
+            <path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4zM8.5 8h3.6v2.2h.1c.5-.9 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6V24h-4v-7.5c0-1.8 0-4-2.5-4s-2.9 2-2.9 3.8V24h-4z"/>
+        </svg>
+        LinkedIn
+    </a>
+
+</div>
+
+    </div>
+    <!-- NEWSLETTER -->
+    <div class="newsletter">
+
+        <div class="newsletter-left">
+            <h2>Join our newsletter to never miss out on health updates.</h2>
+        </div>
+
+        <div class="newsletter-right">
+            <input type="text" id="emailInput" placeholder="Enter your email...">
+            <button onclick="validateEmail()" class="sub-btn">Subscribe</button>
+            <p id="emailError"></p>
+        </div>
+
+    </div>
+
+
+
+
+    <div class="footer-bottom">
+
+    <div class="footer-left">
+        <p>Copyright © 2025 <b>Stackly</b>. All rights reserved</p>
+    </div>
+
+    <div class="footer-right">
+        <a href="#">Privacy & Cookie Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#" class="top-btn">Back to the top ↑</a>
+    </div>
+
+</div>
+
+</section>
+
+<script>
+
+    
+const counters = document.querySelectorAll(".counter");
+
+const speed = 200; // smaller = faster
+
+counters.forEach(counter => {
+  const updateCount = () => {
+    const target = +counter.getAttribute("data-target");
+    const count = +counter.innerText;
+
+    const increment = target / speed;
+
+    if (count < target) {
+      counter.innerText = Math.ceil(count + increment);
+      setTimeout(updateCount, 20);
+    } else {
+      counter.innerText = target;
+    }
+  };
+
+  updateCount();
+});
+
+</script>
+
+
+
+
+
+<script src="main.js"></script>
+
+</body>
+</html>

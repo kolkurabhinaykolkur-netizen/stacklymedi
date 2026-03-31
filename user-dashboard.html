@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Stackly User Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI;}
+
+/* BODY */
+body{
+display:flex;
+background:#0b0f2a;
+color:white;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+/* SIDEBAR */
+.sidebar{
+width:240px;
+background:#111633;
+padding:25px;
+position:fixed;
+height:100%;
+left:0;
+top:0;
+transition:0.3s;
+z-index:1000;
+}
+
+.sidebar h2{
+color:#00c6ff;
+margin-bottom:30px;
+}
+
+.sidebar a{
+display:block;
+padding:10px;
+margin:10px 0;
+color:#ccc;
+border-radius:6px;
+cursor:pointer;
+}
+
+.sidebar a:hover{
+background:#00c6ff;
+color:black;
+}
+
+/* CLOSE BTN */
+.close-btn{
+display:none;
+font-size:20px;
+margin-bottom:15px;
+cursor:pointer;
+color:#00c6ff;
+}
+
+/* MAIN */
+.main{
+margin-left:240px;
+width:calc(100% - 240px);
+min-height:100vh;
+transition:0.3s;
+}
+
+/* TOPBAR */
+.topbar{
+background:#111633;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #1e2a55;
+}
+
+.hamburger{
+display:none;
+font-size:22px;
+cursor:pointer;
+}
+
+.email{
+color:#00c6ff;
+font-size:14px;
+}
+
+.exit{
+background:#ff4d4d;
+border:none;
+padding:8px 14px;
+border-radius:6px;
+color:white;
+cursor:pointer;
+}
+
+/* GRID */
+.section-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+padding:20px;
+}
+
+/* CARD */
+.card{
+background:#111633;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,198,255,0.2);
+}
+
+/* CHART */
+.chart-box{
+background:#111633;
+padding:20px;
+border-radius:10px;
+}
+
+canvas{
+width:100% !important;
+}
+
+/* TABLE */
+.table{
+width:100%;
+border-collapse:collapse;
+margin-top:10px;
+}
+
+.table th,.table td{
+padding:10px;
+border-bottom:1px solid #1e2a55;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+
+.sidebar{
+left:-240px;
+}
+
+.sidebar.active{
+left:0;
+}
+
+.close-btn{
+display:block;
+}
+
+.main{
+margin-left:0;
+width:100%;
+}
+
+.hamburger{
+display:block;
+}
+
+.topbar{
+flex-wrap:wrap;
+gap:10px;
+}
+
+.email{
+font-size:12px;
+max-width:120px;
+overflow:hidden;
+text-overflow:ellipsis;
+white-space:nowrap;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+<div class="close-btn" onclick="closeSidebar()">✖</div>
+
+<h2>User Panel</h2>
+<a onclick="loadDashboard()">Dashboard</a>
+<a onclick="loadActivity()">My Activity</a>
+<a onclick="loadProfile()">Profile</a>
+<a onclick="loadReports()">Reports</a>
+<a onclick="loadSettings()">Settings</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<div class="topbar">
+<div style="display:flex;gap:10px;align-items:center;">
+<div class="hamburger" onclick="openSidebar()">☰</div>
+<h3 id="pageTitle">Dashboard</h3>
+</div>
+
+<div>
+<span class="email" id="userEmail"></span>
+<button class="exit" onclick="logout()">Logout</button>
+</div>
+</div>
+
+<div id="content"></div>
+
+</div>
+
+<script>
+
+/* EMAIL */
+document.getElementById("userEmail").innerText =
+localStorage.getItem("loggedEmail")
+
+/* SIDEBAR */
+function openSidebar(){
+document.getElementById("sidebar").classList.add("active")
+}
+
+function closeSidebar(){
+document.getElementById("sidebar").classList.remove("active")
+}
+
+/* LOGOUT */
+function logout(){
+window.location.href="index.html"
+}
+
+function loadDashboard(){
+
+pageTitle.innerText="Medical Dashboard"
+
+content.innerHTML=`
+
+<div class="section-grid">
+
+<div class="card"><h3>Total Patients</h3><p>58</p></div>
+<div class="card"><h3>Appointments</h3><p>124</p></div>
+<div class="card"><h3>Recovery Rate</h3><p>92%</p></div>
+<div class="card"><h3>Emergency Cases</h3><p>18</p></div>
+
+<div class="chart-box"><canvas id="c1"></canvas></div>
+<div class="chart-box"><canvas id="c2"></canvas></div>
+<div class="chart-box"><canvas id="c3"></canvas></div>
+<div class="chart-box"><canvas id="c4"></canvas></div>
+
+<div class="card"><h3>Doctors Available</h3><p>12 Active</p></div>
+<div class="card"><h3>Lab Reports</h3><p>5 New</p></div>
+
+<div class="chart-box"><canvas id="c11"></canvas></div>
+<div class="chart-box"><canvas id="c12"></canvas></div>
+
+</div>
+
+<div style="padding:20px;">
+<h3>Recent Medical Activity</h3>
+<table class="table">
+<tr><th>Patient</th><th>Status</th><th>Time</th></tr>
+<tr><td>Ravi</td><td>Admitted</td><td>9:00 AM</td></tr>
+<tr><td>John</td><td>Recovered</td><td>10:30 AM</td></tr>
+<tr><td>Sneha</td><td>Under Treatment</td><td>12:00 PM</td></tr>
+<tr><td>Amit</td><td>Discharged</td><td>1:00 PM</td></tr>
+</table>
+</div>
+`
+
+new Chart(c1,{type:"bar",data:{labels:["Mon","Tue","Wed"],datasets:[{data:[5,10,8],backgroundColor:"#2ecc71"}]}})
+new Chart(c2,{type:"line",data:{labels:["W1","W2"],datasets:[{data:[20,35],borderColor:"#3498db"}]}})
+new Chart(c3,{type:"doughnut",data:{labels:["Recovered","Critical"],datasets:[{data:[70,30],backgroundColor:["#2ecc71","#e74c3c"]}]}})
+new Chart(c4,{type:"pie",data:{labels:["ICU","General","OPD"],datasets:[{data:[40,30,30],backgroundColor:["#9b59b6","#1abc9c","#f39c12"]}]}})
+new Chart(c11,{type:"bar",data:{labels:["P1","P2"],datasets:[{data:[30,50],backgroundColor:"#16a085"}]}})
+new Chart(c12,{type:"line",data:{labels:["Jan","Feb"],datasets:[{data:[15,25],borderColor:"#e67e22"}]}})
+
+}
+
+/* ACTIVITY */
+function loadActivity(){
+
+pageTitle.innerText="Patient Activity"
+
+content.innerHTML=`
+
+<div class="section-grid">
+
+<div class="card"><h3>Recovered</h3><p>80</p></div>
+<div class="card"><h3>Critical</h3><p>20</p></div>
+
+<div class="chart-box"><canvas id="c5"></canvas></div>
+<div class="chart-box"><canvas id="c6"></canvas></div>
+
+<div class="card"><h3>ICU Hours</h3><p>6 hrs</p></div>
+<div class="card"><h3>Treatment Success</h3><p>88%</p></div>
+
+<div class="chart-box"><canvas id="c13"></canvas></div>
+<div class="chart-box"><canvas id="c14"></canvas></div>
+
+</div>
+
+<div style="padding:20px;">
+<h3>Patient Logs</h3>
+<table class="table">
+<tr><th>Patient</th><th>Status</th></tr>
+<tr><td>Rahul</td><td>Recovered</td></tr>
+<tr><td>Meena</td><td>Critical</td></tr>
+<tr><td>Arjun</td><td>Stable</td></tr>
+</table>
+</div>
+`
+
+new Chart(c5,{type:"doughnut",data:{labels:["Recovered","Critical"],datasets:[{data:[80,20],backgroundColor:["#2ecc71","#e74c3c"]}]}})
+new Chart(c6,{type:"bar",data:{labels:["Mon","Tue"],datasets:[{data:[10,15],backgroundColor:"#3498db"}]}})
+new Chart(c13,{type:"line",data:{labels:["D1","D2"],datasets:[{data:[5,8],borderColor:"#9b59b6"}]}})
+new Chart(c14,{type:"pie",data:{labels:["Treatment","Rest"],datasets:[{data:[70,30],backgroundColor:["#1abc9c","#f39c12"]}]}})
+
+}
+
+/* PROFILE */
+function loadProfile(){
+
+pageTitle.innerText="Medical Profile"
+
+content.innerHTML=`
+
+<div class="section-grid">
+
+<div class="card"><h3>Patient Name</h3><p>Abhinay</p></div>
+<div class="card"><h3>Email</h3><p>${localStorage.getItem("loggedEmail")}</p></div>
+<div class="card"><h3>Role</h3><p>Patient</p></div>
+<div class="card"><h3>Status</h3><p>Healthy</p></div>
+
+<div class="chart-box"><canvas id="p1"></canvas></div>
+<div class="chart-box"><canvas id="p2"></canvas></div>
+
+</div>
+`
+
+new Chart(p1,{type:"pie",data:{labels:["Healthy","Risk"],datasets:[{data:[90,10],backgroundColor:["#2ecc71","#e74c3c"]}]}})
+new Chart(p2,{type:"bar",data:{labels:["Jan","Feb","Mar"],datasets:[{data:[5,8,12],backgroundColor:"#3498db"}]}})
+
+}
+
+/* REPORTS */
+function loadReports(){
+
+pageTitle.innerText="Medical Reports"
+
+content.innerHTML=`
+
+<div class="section-grid">
+
+<div class="card"><h3>Monthly Reports</h3><p>Generated</p></div>
+<div class="card"><h3>Lab Reports</h3><p>Pending</p></div>
+<div class="card"><h3>Scan Reports</h3><p>Completed</p></div>
+<div class="card"><h3>Downloads</h3><p>24 Files</p></div>
+
+<div class="chart-box"><canvas id="r1"></canvas></div>
+<div class="chart-box"><canvas id="r2"></canvas></div>
+<div class="chart-box"><canvas id="r3"></canvas></div>
+<div class="chart-box"><canvas id="r4"></canvas></div>
+
+</div>
+`
+
+new Chart(r1,{type:"line",data:{labels:["Jan","Feb","Mar"],datasets:[{data:[30,50,40],borderColor:"#2ecc71"}]}})
+new Chart(r2,{type:"bar",data:{labels:["Week1","Week2"],datasets:[{data:[20,40],backgroundColor:"#3498db"}]}})
+new Chart(r3,{type:"doughnut",data:{labels:["Completed","Pending"],datasets:[{data:[70,30],backgroundColor:["#1abc9c","#e74c3c"]}]}})
+new Chart(r4,{type:"pie",data:{labels:["PDF","Excel","CSV"],datasets:[{data:[40,30,30],backgroundColor:["#9b59b6","#f39c12","#16a085"]}]}})
+
+}
+
+/* SETTINGS */
+function loadSettings(){
+
+pageTitle.innerText="Medical Settings"
+
+content.innerHTML=`
+
+<div class="section-grid">
+
+<div class="card"><h3>Theme</h3><p>Medical Dark</p></div>
+<div class="card"><h3>Alerts</h3><p>Enabled</p></div>
+<div class="card"><h3>Privacy</h3><p>High</p></div>
+<div class="card"><h3>Language</h3><p>English</p></div>
+
+<div class="chart-box"><canvas id="s1"></canvas></div>
+<div class="chart-box"><canvas id="s2"></canvas></div>
+
+</div>
+`
+
+new Chart(s1,{type:"doughnut",data:{labels:["Enabled","Disabled"],datasets:[{data:[75,25],backgroundColor:["#2ecc71","#e74c3c"]}]}})
+new Chart(s2,{type:"bar",data:{labels:["Security","Privacy"],datasets:[{data:[80,90],backgroundColor:"#3498db"}]}})
+
+}
+
+
+
+
+window.onload = loadDashboard;
+</script>
+
+</body>
+</html>
